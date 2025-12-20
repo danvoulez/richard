@@ -1,0 +1,17 @@
+{
+  "name": "Ricardo Agent Chat",
+  "short_name": "Ricardo",
+  "description": "Interface de comunicação com o agente autônomo Ricardo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ECE5DD",
+  "theme_color": "#128C7E",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/124/124034.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

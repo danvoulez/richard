@@ -1,0 +1,46 @@
+[package]
+name = "ricardo_engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# --- Core Runtime ---
+tokio = { version = "1.35", features = ["full"] }
+dotenv = "0.15"
+config = "0.13"
+
+# --- Web Server ---
+axum = { version = "0.7", features = ["ws"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "timeout"] }
+futures-util = "0.3"
+
+# --- Observability ---
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# --- Database & Serialization ---
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "postgres", "uuid", "json", "time", "chrono"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.6", features = ["serde", "v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# --- Cryptography (LogLine Standard) ---
+blake3 = "1.5"
+ed25519-dalek = { version = "2.1", features = ["rand_core", "pem"] }
+hex = "0.4"
+rand = "0.8"
+
+# --- AI & HTTP ---
+async-openai = { version = "0.18" }
+# Usando reqwest diretamente para chamadas HTTP à API Anthropic (mais controle e flexibilidade)
+reqwest = { version = "0.11", features = ["json", "multipart"] }
+
+# --- Utilities ---
+thiserror = "1.0"
+anyhow = "1.0"
+validator = { version = "0.16", features = ["derive"] }
+regex = "1.10"
+walkdir = "2.4"
+

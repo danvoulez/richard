@@ -1,0 +1,9 @@
+{
+  "name": "Ricardo Agent PWA",
+  "description": "A WhatsApp-inspired Progressive Web App for interacting with the autonomous agent Ricardo. Features real-time chat, action tracking, and project management.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

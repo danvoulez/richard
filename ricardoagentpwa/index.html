@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#128C7E" id="theme-meta" />
+    <link rel="manifest" href="/manifest.json">
+    <title>Ricardo Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Roboto', sans-serif;
+        transition: background-color 0.3s ease;
+      }
+      :root {
+        --wa-primary: #25D366;
+        --wa-secondary: #128C7E;
+        --wa-bg: #ECE5DD;
+        --wa-message-user: #DCF8C6;
+        --wa-message-agent: #FFFFFF;
+        --wa-border: #E4E4E4;
+        --wa-text: #111b21;
+        --wa-text-secondary: #667781;
+      }
+      .dark {
+        --wa-bg: #0b141a;
+        --wa-secondary: #202c33;
+        --wa-message-user: #005c4b;
+        --wa-message-agent: #202c33;
+        --wa-border: #222d34;
+        --wa-text: #e9edef;
+        --wa-text-secondary: #8696a0;
+      }
+      
+      body.dark { background-color: var(--wa-bg); color: var(--wa-text); }
+      body:not(.dark) { background-color: var(--wa-bg); color: var(--wa-text); }
+
+      .bg-wa-primary { background-color: var(--wa-primary); }
+      .bg-wa-secondary { background-color: var(--wa-secondary); }
+      .bg-wa-bg { background-color: var(--wa-bg); }
+      .bg-wa-user { background-color: var(--wa-message-user); }
+      .bg-wa-agent { background-color: var(--wa-message-agent); }
+      .border-wa { border-color: var(--wa-border); }
+      .text-wa { color: var(--wa-text); }
+      .text-wa-secondary { color: var(--wa-text-secondary); }
+
+      .chat-bg {
+        background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+        background-repeat: repeat;
+        background-size: 400px;
+        opacity: 0.06;
+      }
+      .dark .chat-bg {
+        filter: invert(1);
+        opacity: 0.04;
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.471.0?external=react,react-dom",
+    "@google/genai": "https://esm.sh/@google/genai"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="overflow-hidden">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
