@@ -56,7 +56,7 @@ impl RicardoTerminal {
         let args: Vec<String> = parts[1..].iter().map(|s| s.to_string()).collect();
 
         // Validar comando permitido
-        if !self.sandbox.allowed_commands.contains(&cmd.to_string()) {
+        if !self.sandbox.is_command_allowed(cmd) {
             return Err(AppError::Validation(format!("Comando não permitido: {}", cmd)));
         }
 
@@ -119,6 +119,11 @@ impl RicardoTerminal {
         let success = status.success();
 
         // Registrar no ledger
+        let working_dir_str = {
+            let wd = self.working_dir.lock().await;
+            wd.to_string_lossy().to_string()
+        };
+        
         self.ledger.record(NewEventDto {
             project_id: project_id.to_string(),
             actor_id: self.agent_id,
@@ -130,10 +135,7 @@ impl RicardoTerminal {
                 "stderr": stderr_text.clone(),
                 "exit_code": exit_code,
                 "success": success,
-                "working_dir": {
-                    let wd = self.working_dir.lock().await;
-                    wd.to_string_lossy().to_string()
-                },
+                "working_dir": working_dir_str,
             }),
         }).await?;
 

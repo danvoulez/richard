@@ -1,5 +1,4 @@
 use crate::domain::ubl::{UblEvent, EventType, ActorRole};
-use serde_json::Value;
 use std::collections::HashMap;
 
 pub struct Narrator;

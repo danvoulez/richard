@@ -1,6 +1,5 @@
 use serde::Deserialize;
 use config::{Config, ConfigError, Environment, File};
-use std::env;
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct Settings {

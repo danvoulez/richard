@@ -16,7 +16,6 @@ mod api {
     pub mod websocket;
 }
 
-use axum::Router;
 use sqlx::postgres::PgPoolOptions;
 use std::sync::Arc;
 use tokio::sync::broadcast;

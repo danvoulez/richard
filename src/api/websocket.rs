@@ -1,13 +1,11 @@
 use axum::{
     extract::{
         ws::{Message, WebSocket},
-        Extension, State, WebSocketUpgrade,
+        Extension, WebSocketUpgrade,
     },
     response::Response,
 };
 use futures_util::{SinkExt, StreamExt};
-use serde_json::json;
-use std::sync::Arc;
 use tokio::sync::broadcast;
 use tracing::{error, info};
 

@@ -2,7 +2,6 @@ use crate::error::AppError;
 use crate::config::{AnthropicConfig, OllamaConfig};
 use serde_json::{json, Value};
 use reqwest::Client;
-use std::sync::Arc;
 
 /// Tipo de tarefa detectado
 #[derive(Debug, Clone, PartialEq)]

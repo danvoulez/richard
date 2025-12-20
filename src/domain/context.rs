@@ -1,7 +1,5 @@
 use crate::domain::ubl::{UblEvent, EventType, ActorRole};
 use crate::error::AppError;
-use serde_json::Value;
-use std::collections::HashMap;
 
 /// Estratégia para construir o context window de forma eficiente
 pub struct ContextBuilder {
@@ -52,7 +50,7 @@ impl ContextBuilder {
         // - Preencher resto com eventos mais antigos se couber
 
         let recent_events: Vec<_> = events.iter().rev().take(20).collect();
-        let important_events: Vec<_> = events.iter()
+        let _important_events: Vec<_> = events.iter()
             .filter(|e| matches!(e.event_type, EventType::CodeChanged | EventType::Error | EventType::Handover))
             .collect();
 
@@ -85,7 +83,7 @@ impl ContextBuilder {
             let tokens = self.estimate_tokens(&event_summary);
             
             if used_tokens + tokens < available_tokens * 3 / 4 {
-                selected_events.push(event.clone());
+                selected_events.push((*event).clone());
                 used_tokens += tokens;
             }
         }

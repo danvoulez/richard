@@ -2,7 +2,6 @@ use crate::config::{AnthropicConfig, OllamaConfig};
 use crate::domain::ubl::{ActorRole, EventType, LedgerService, NewEventDto, UblEvent};
 use crate::domain::io::Sandbox;
 use crate::domain::terminal::RicardoTerminal;
-use crate::domain::narrator::Narrator;
 use crate::domain::context::ContextBuilder;
 use crate::domain::llm_router::{LLMRouter, TaskType};
 use crate::domain::affordance::AffordanceManager;
@@ -98,7 +97,7 @@ impl RicardoBrain {
         };
 
         // 9. Chamar LLM apropriado via router
-        let response_text = self.llm_router.call_llm(task_type, messages, tools).await?;
+        let response_text = self.llm_router.call_llm(task_type.clone(), messages, tools.clone()).await?;
 
         // 10. Verificar se a resposta contém tool use (Anthropic) - suporta múltiplos tools
         if let Ok(tool_use_value) = serde_json::from_str::<Value>(&response_text) {
@@ -157,7 +156,7 @@ impl RicardoBrain {
                 }));
 
                 // Chamar novamente para resposta final
-                let final_response = self.llm_router.call_llm(task_type, followup_messages, tools).await?;
+                let final_response = self.llm_router.call_llm(task_type.clone(), followup_messages, tools.clone()).await?;
                 
                 // Registrar resposta final
                 self.ledger.record(NewEventDto {

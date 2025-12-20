@@ -138,5 +138,10 @@ impl Sandbox {
     pub fn get_root(&self) -> &Path {
         &self.root_dir
     }
+
+    /// Verifica se um comando é permitido
+    pub fn is_command_allowed(&self, cmd: &str) -> bool {
+        self.allowed_commands.contains(&cmd.to_string())
+    }
 }
 
